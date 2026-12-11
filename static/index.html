@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SlipGuard — Solana DEX Exit &amp; Position Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Slip<span>Guard</span></h1>
+    <p class="tag">Solana DEX exit &amp; position planner</p>
+    <p class="sub">Before you enter, know what it costs to leave. Enter a token and a position
+    size: SlipGuard pulls live CoinGecko market data and Solana DEX pool reserve, then estimates
+    realistic exit proceeds and slippage, the maximum safe size for your slippage budget, and
+    the liquidity risks behind the numbers. Every figure is live data or a labelled estimate —
+    nothing is fabricated.</p>
+  </header>
+
+  <form id="form" class="controls">
+    <label>Token (ticker or Solana mint)
+      <input id="q" type="text" placeholder="SOL, BONK, JUP, or mint address" autocomplete="off" value="BONK">
+    </label>
+    <label>Position size (USD)
+      <input id="size" type="number" min="1" step="any" value="10000">
+    </label>
+    <label>Slippage budget (%)
+      <input id="budget" type="number" min="0.1" max="50" step="any" value="2">
+    </label>
+    <button id="go" type="submit">Plan my exit</button>
+  </form>
+  <div class="chips">
+    <span>Try:</span>
+    <button class="chip" data-q="SOL" data-size="100000">SOL · $100K</button>
+    <button class="chip" data-q="BONK" data-size="10000">BONK · $10K</button>
+    <button class="chip" data-q="JUP" data-size="10000">JUP · $10K</button>
+  </div>
+
+  <div id="status"></div>
+  <div id="error"></div>
+  <main id="results" class="hidden"></main>
+
+  <section class="logbox">
+    <div class="loghead">
+      <h2>Decision log</h2>
+      <div class="logactions">
+        <a href="/api/log/export?format=json" download>Export JSON</a>
+        <a href="/api/log/export?format=csv" download>Export CSV</a>
+        <button id="clearlog" type="button">Clear</button>
+      </div>
+    </div>
+    <p class="hint">Every check is saved locally (<code>decision_log.jsonl</code>) with timestamp,
+    inputs, data sources and verdict — so a sizing decision can be audited later against the
+    liquidity that actually existed at the time.</p>
+    <div id="log"></div>
+  </section>
+
+  <footer>
+    Data: CoinGecko API (<code>/search</code>, <code>/coins/{id}</code> platforms,
+    <code>/coins/markets</code>, <code>/simple/token_price/solana</code>,
+    <code>/onchain/networks/solana/tokens</code>) and the GeckoTerminal public API
+    (CoinGecko's onchain dataset) for Solana DEX pool reserve. Solana DEXes are AMMs, not
+    order books: estimates use a constant-product model with 50/50 reserves, shown in full
+    under “Assumptions”. Read-only — no wallet, no signing, no trades. Not financial advice.
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
